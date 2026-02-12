@@ -29,7 +29,8 @@ class LoanController extends Controller
         $request->validate([
             'tool_id' => 'required|exists:tools,id',
             'jumlah' => 'required|integer|min:1',
-            'tanggal_pinjam' => 'required|date'
+            'tanggal_pinjam' => 'required|date',
+            'durasi_hari' => 'required|integer|min:1|max:90'
         ]);
 
         $tool = Tool::findOrFail($request->tool_id);
@@ -42,14 +43,17 @@ class LoanController extends Controller
         $isAdmin = auth()->user()->role === 'admin';
         $redirectRoute = $isAdmin ? 'loans.index' : 'siswa.loans.index';
 
-        // Jangan set deadline di sini, petugas yang akan set saat approve
+        // Set deadline berdasarkan durasi yang dimasukkan siswa
+        $tanggal_pinjam = \Carbon\Carbon::parse($request->tanggal_pinjam);
+        $tanggal_kembali_target = $tanggal_pinjam->copy()->addDays((int) $request->durasi_hari);
+
         Loan::create([
             'nama_peminjam' => auth()->user()->name,
             'user_id' => auth()->id(),
             'tool_id' => $request->tool_id,
             'jumlah' => $request->jumlah,
             'tanggal_pinjam' => $request->tanggal_pinjam,
-            'tanggal_kembali_target' => null,  // Akan diset saat petugas approve
+            'tanggal_kembali_target' => $tanggal_kembali_target,
             'catatan' => $request->catatan ?? null,
             'status' => 'pending'
         ]);

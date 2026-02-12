@@ -43,9 +43,10 @@
                             @csrf
 
                             <x-dropdown-link :href="route('logout')"
+                                    style="background-color: #EF4444; color: #FFFFFF; padding: 6px 10px; border-radius: 6px; display: inline-block;"
                                     onclick="event.preventDefault();
                                                 this.closest('form').submit();">
-                                {{ __('Log Out') }}
+                                🚪 LOG OUT
                             </x-dropdown-link>
                         </form>
                     </x-slot>
@@ -89,9 +90,10 @@
                     @csrf
 
                     <x-responsive-nav-link :href="route('logout')"
+                            style="background-color: #EF4444; color: #FFFFFF; padding: 8px 12px; border-radius: 6px; display: inline-block;"
                             onclick="event.preventDefault();
                                         this.closest('form').submit();">
-                        {{ __('Log Out') }}
+                        🚪 LOG OUT
                     </x-responsive-nav-link>
                 </form>
             </div>

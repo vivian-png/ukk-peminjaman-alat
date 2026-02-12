@@ -109,7 +109,7 @@
                 <div class="flex gap-3">
                     <button type="button" id="verifyAcceptBtn" class="flex-1 text-gray-800 font-semibold py-2 rounded-lg shadow" style="background: linear-gradient(90deg,#CDEDEA 0%,#A7EFD9 100%);">✓ Terima</button>
                     <button type="button" id="verifyRejectBtn" class="flex-1 bg-red-600 hover:bg-red-700 text-white font-semibold py-2 rounded-lg shadow">✗ Tolak</button>
-                    <button type="button" id="verifyCancelBtn" class="flex-1 bg-gray-100 hover:bg-gray-200 text-gray-800 font-semibold py-2 rounded-lg">Batal</button>
+                    <button type="button" id="verifyCancelBtn" class="flex-1 py-2 rounded-lg font-semibold" style="background-color: #9CA3AF; color: white;">Batal</button>
                 </div>
             </form>
         </div>

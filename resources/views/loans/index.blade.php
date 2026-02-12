@@ -34,16 +34,45 @@
                 @endif
             </td>
             <td class="px-4 py-2">
-                @if(!$loan->tanggal_kembali)
-                <button onclick="openReturnModal({{ $loan->id }}, '{{ $loan->nama_peminjam }}')" class="px-2 py-1 rounded font-semibold" style="background-color: #CDEDEA; color: #374151;">
-                    Kembalikan
-                </button>
-                @endif
+                <div class="flex flex-col items-center gap-2">
+                    @if(!$loan->tanggal_kembali)
+                    <button onclick="openReturnModal({{ $loan->id }}, '{{ $loan->nama_peminjam }}')" class="w-36 text-center px-3 py-1 h-9 rounded font-semibold" style="background-color: #CDEDEA; color: #374151;">
+                        Kembalikan
+                    </button>
+                    @endif
+
+                    <button onclick="openDeleteModal({{ $loan->id }}, '{{ $loan->nama_peminjam }}')" class="w-36 text-center px-3 py-1 h-9 rounded font-semibold" style="background-color: #e74c3c; color: white;">
+                        Hapus
+                    </button>
+                </div>
             </td>
         </tr>
         @endforeach
     </tbody>
 </table>
+</div>
+
+<!-- Modal Delete -->
+<div id="deleteModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+    <div class="rounded-lg shadow-2xl p-6 max-w-sm mx-4" style="background-color: #DCEBFA; border: 4px solid #CDEDEA;">
+        <div class="flex justify-between items-center mb-4">
+            <h2 class="text-xl font-bold" style="color: #374151;">Konfirmasi Hapus</h2>
+            <button onclick="closeDeleteModal()" class="text-gray-500 hover:text-gray-700 text-2xl">×</button>
+        </div>
+        <p class="mb-6" style="color: #374151;">Yakin ingin menghapus peminjaman oleh <strong id="loanDeleteName"></strong>?</p>
+        <div class="flex gap-3">
+            <form id="deleteForm" method="POST" class="flex-1">
+                @csrf
+                @method('DELETE')
+                <button type="submit" class="w-full py-2 rounded font-semibold transition" style="background-color: #e74c3c; color: white;">
+                    Hapus
+                </button>
+            </form>
+            <button onclick="closeDeleteModal()" class="flex-1 py-2 rounded font-semibold transition" style="background-color: #CDEDEA; color: #374151;">
+                Batal
+            </button>
+        </div>
+    </div>
 </div>
 
 <!-- Modal Return -->
@@ -83,6 +112,23 @@
     document.getElementById('returnModal').addEventListener('click', function(e) {
         if (e.target === this) {
             closeReturnModal();
+        }
+    });
+
+    function openDeleteModal(id, name) {
+        document.getElementById('loanDeleteName').textContent = name;
+        document.getElementById('deleteForm').action = `/loans/${id}`;
+        document.getElementById('deleteModal').classList.remove('hidden');
+    }
+
+    function closeDeleteModal() {
+        document.getElementById('deleteModal').classList.add('hidden');
+    }
+
+    // Close delete modal when clicking outside
+    document.getElementById('deleteModal').addEventListener('click', function(e) {
+        if (e.target === this) {
+            closeDeleteModal();
         }
     });
 </script>

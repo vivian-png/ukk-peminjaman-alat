@@ -44,7 +44,7 @@
         <!-- Tabel Pembayaran -->
         <div class="bg-white rounded-lg shadow overflow-hidden">
             <table class="w-full">
-                <thead class="bg-gradient-to-r from-blue-600 to-indigo-600 text-white">
+                <thead style="background: #CDEDEA; color: #374151;">
                     <tr>
                         <th class="px-6 py-3 text-left text-sm font-semibold">No</th>
                         <th class="px-6 py-3 text-left text-sm font-semibold">Tanggal Pembayaran</th>

@@ -38,7 +38,7 @@
             <button type="submit" class="flex-1 py-2 rounded font-semibold transition" style="background-color: #CDEDEA; color: #374151;">
                 ✓ Update Kelas
             </button>
-            <a href="{{ route('categories.index') }}" class="flex-1 bg-gray-500 text-white py-2 rounded font-semibold hover:bg-gray-600 transition text-center">
+            <a href="{{ route('categories.index') }}" class="flex-1 py-2 rounded font-semibold hover:bg-gray-600 transition text-center" style="background-color: #9CA3AF; color: white;">
                 ✕ Batal
             </a>
         </div>

@@ -12,18 +12,20 @@
             <th class="px-4 py-2" style="color: #374151;">Alat</th>
             <th class="px-4 py-2" style="color: #374151;">Jumlah</th>
             <th class="px-4 py-2" style="color: #374151;">Tanggal Pinjam</th>
+            <th class="px-4 py-2" style="color: #374151;">Target Kembali</th>
             <th class="px-4 py-2" style="color: #374151;">Status</th>
             <th class="px-4 py-2" style="color: #374151;">Aksi</th>
         </tr>
     </thead>
     <tbody>
         @forelse($loans as $index => $loan)
-        <tr class="border-b text-center">
+        <tr class="border-b text-center" data-loan-id="{{ $loan->id }}">
             <td class="px-4 py-2">{{ $index + 1 }}</td>
             <td class="px-4 py-2">{{ $loan->nama_peminjam }}</td>
             <td class="px-4 py-2">{{ $loan->tool->nama_alat ?? '-' }}</td>
             <td class="px-4 py-2">{{ $loan->jumlah }}</td>
             <td class="px-4 py-2">{{ $loan->tanggal_pinjam }}</td>
+            <td class="px-4 py-2 target-date">{{ $loan->tanggal_kembali_target ? \Carbon\Carbon::parse($loan->tanggal_kembali_target)->format('Y-m-d') : '-' }}</td>
             <td class="px-4 py-2">
                 @if($loan->status === 'pending')
                     <span class="bg-yellow-100 text-yellow-800 px-2 py-1 rounded font-semibold text-sm">Menunggu</span>
@@ -76,9 +78,8 @@
             @csrf
             @method('PUT')
             <div style="margin-bottom: 1.5rem;">
-                <label style="display: block; font-weight: 600; margin-bottom: 0.5rem; color: #374151;">Durasi Peminjaman (hari):</label>
-                <input type="number" name="durasi_hari" min="1" max="90" value="7" required style="width: 100%; padding: 0.5rem; border: 1px solid #D1D5DB; border-radius: 0.375rem; color: #374151;">
-                <small style="color: #6B7280; display: block; margin-top: 0.25rem;">Batas bawah: 1 hari, batas atas: 90 hari</small>
+                <p style="color: #374151; margin-bottom: 0.5rem;">Siswa telah menentukan target pengembalian:</p>
+                <strong id="approveTarget" style="display:block; color: #111827;"></strong>
             </div>
             <div style="display: flex; gap: 0.75rem;">
                 <button type="submit" style="flex: 1; padding: 0.5rem; border-radius: 0.375rem; font-weight: 600; background-color: #CDEDEA; color: #374151; cursor: pointer;">
@@ -123,6 +124,10 @@
         document.getElementById('approveName').textContent = name;
         const url = approveRouteTemplate.replace(':id', id);
         document.getElementById('approveForm').action = url;
+        // fill target date from table row if available
+        const row = document.querySelector(`tr[data-loan-id="${id}"]`);
+        const targetCell = row ? row.querySelector('.target-date') : null;
+        document.getElementById('approveTarget').textContent = targetCell ? targetCell.textContent : 'Tidak ada target yang ditentukan';
         document.getElementById('approveModal').style.display = 'flex';
     }
 

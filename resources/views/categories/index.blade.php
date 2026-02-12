@@ -26,10 +26,10 @@
             <td class="px-4 py-2 text-left">{{ $category->nama_kategori }}</td>
             <td class="px-4 py-2 text-left">{{ $category->deskripsi ?? '-' }}</td>
             <td class="px-4 py-2 space-x-2">
-                <a href="{{ route('categories.edit', $category->id) }}" class="px-2 py-1 rounded font-semibold" style="background-color: #CDEDEA; color: #374151;">
+                <a href="{{ route('categories.edit', $category->id) }}" class="inline-flex items-center justify-center px-3 py-1 h-9 rounded font-semibold" style="background-color: #CDEDEA; color: #374151;">
                     Edit
                 </a>
-                <button onclick="openDeleteModal({{ $category->id }}, '{{ $category->nama_kategori }}')" class="px-2 py-1 rounded font-semibold" style="background-color: #e74c3c; color: white;">
+                <button onclick="openDeleteModal({{ $category->id }}, '{{ $category->nama_kategori }}')" class="inline-flex items-center justify-center px-3 py-1 h-9 rounded font-semibold" style="background-color: #e74c3c; color: white;">
                     Hapus
                 </button>
             </td>

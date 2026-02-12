@@ -5,7 +5,7 @@
     <div class="max-w-3xl mx-auto">
         <!-- Header -->
         <div class="mb-8">
-            <a href="{{ route('siswa.denda-payments.index') }}" class="text-blue-600 hover:text-blue-800 mb-4 inline-block">
+            <a href="{{ route('siswa.denda-payments.index') }}" class="mb-4 inline-block px-3 py-1 rounded font-semibold" style="background-color: #9CA3AF; color: white;">
                 ← Kembali ke Pembayaran Denda
             </a>
             <h1 class="text-3xl font-bold text-gray-900">Detail Pembayaran Denda</h1>

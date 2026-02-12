@@ -141,8 +141,28 @@
                                         <span class="text-green-600">Rp 0</span>
                                     @endif
                                 </td>
-                                <td class="px-6 py-4 text-sm">
-                                    <a href="{{ route('petugas.cetak-pengembalian', $loan->id) }}" target="_blank" class="inline-block px-4 py-2 text-gray-800 text-xs font-semibold rounded-lg transition" style="background: #CDEDEA;">
+                                {{-- Tombol Cetak dihilangkan sementara --}}
+                                {{--
+                                <td class="px-6 py-4 text-sm text-left" style="padding-left: 3rem !important;">
+                                    <a href="{{ route('petugas.cetak-pengembalian', $loan->id) }}" target="_blank" class="inline-block px-4 py-2 text-gray-800 text-xs font-semibold rounded-lg transition" style="background: #CDEDEA; display: inline-block !important;">
+                                        🖨️ Cetak
+                                    </a>
+                                </td>
+                                --}}
+
+                                {{-- Tombol Cetak ditambahkan kembali (fungsi dan href sama) --}}
+                                {{-- Versi lama tombol Cetak (dihapus sementara) --}}
+                                {{--
+                                <td class="px-6 py-4 text-sm" style="text-align: left !important; padding-left: 4rem !important; width: 220px !important;">
+                                    <a href="{{ route('petugas.cetak-pengembalian', $loan->id) }}" target="_blank" class="inline-block px-4 py-2 text-gray-800 text-xs font-semibold rounded-lg transition" style="background: #CDEDEA; display: inline-block !important; margin-left: 0 !important;">
+                                        🖨️ Cetak
+                                    </a>
+                                </td>
+                                --}}
+
+                                {{-- Tombol Cetak dipasang ulang dengan posisi kiri supaya tidak mepet ke tepi kanan tabel --}}
+                                <td class="px-6 py-4 text-sm" style="text-align: left; padding-left: 0.5rem;">
+                                    <a href="{{ route('petugas.cetak-pengembalian', $loan->id) }}" target="_blank" class="px-4 py-2 text-gray-800 text-xs font-semibold rounded-lg transition" style="background: #CDEDEA; display: inline-block;">
                                         🖨️ Cetak
                                     </a>
                                 </td>

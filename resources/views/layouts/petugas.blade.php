@@ -85,8 +85,8 @@
         <!-- LOGOUT -->
         <form method="POST" action="{{ route('logout') }}" class="p-4 border-t border-gray-200">
             @csrf
-            <button class="w-full py-2 rounded font-semibold transition" style="background-color: #5B9FFF; color: #FFFFFF;">
-                🚪 Logout
+            <button class="w-full py-2 rounded font-semibold transition" style="background-color: #EF4444; color: #FFFFFF;">
+                🚪 LOG OUT
             </button>
         </form>
 

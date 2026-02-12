@@ -36,7 +36,7 @@
             <td class="px-4 py-2">
                 @if($loan->status == 'approved')
                 <button onclick="openReturnModal({{ $loan->id }}, '{{ $loan->nama_peminjam }}', '{{ $loan->tool->nama_alat }}')" 
-                        class="px-2 py-1 rounded font-semibold" style="background-color: #CDEDEA; color: #374151;">
+                        class="inline-flex items-center justify-center px-3 py-1 h-9 rounded font-semibold" style="background-color: #CDEDEA; color: #374151;">
                     Terima Kembali
                 </button>
                 @else

@@ -34,10 +34,14 @@
                 @endif
             </td>
             <td class="px-4 py-2 space-x-2">
-                <a href="{{ route('users.edit', $user->id) }}" class="px-2 py-1 rounded font-semibold text-sm" style="background-color: #CDEDEA; color: #374151; text-decoration: none;">
+                <a href="{{ route('users.edit', $user->id) }}" class="inline-flex items-center justify-center px-3 py-1 h-9 rounded font-semibold text-sm" style="background-color: #CDEDEA; color: #374151; text-decoration: none;">
                     Edit
                 </a>
-                <button onclick="openDeleteModal({{ $user->id }}, '{{ $user->name }}')" class="px-2 py-1 rounded font-semibold text-sm" style="background-color: #e74c3c; color: white; cursor: pointer;">
+                
+                <a href="{{ route('users.showResetPassword', $user->id) }}" class="inline-flex items-center justify-center px-3 py-1 h-9 rounded font-semibold text-sm" style="background-color: #FDE68A; color: #374151; text-decoration: none;">
+                    Reset Password
+                </a>
+                <button onclick="openDeleteModal({{ $user->id }}, '{{ $user->name }}')" class="inline-flex items-center justify-center px-3 py-1 h-9 rounded font-semibold text-sm" style="background-color: #e74c3c; color: white; cursor: pointer;">
                     Hapus
                 </button>
             </td>

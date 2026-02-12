@@ -10,12 +10,12 @@
 <div class="flex min-h-screen">
 
     <!-- SIDEBAR SISWA -->
-    <div class="w-64 text-gray-800" style="background-color: #FFF7E6;">
-        <div class="p-4 text-xl font-bold border-b" style="background-color: #CDEDEA; color: #374151;">
+    <div class="w-64 text-gray-800 flex flex-col shadow-lg border-r border-gray-200" style="background-color: #FFF7E6;">
+        <div class="p-4 text-xl font-bold border-b border-gray-200 rounded-b-lg" style="background-color: #CDEDEA; color: #374151;">
             Siswa
         </div>
 
-        <nav class="p-4 space-y-2">
+        <nav class="flex-1 p-4 space-y-2 overflow-y-auto">
             <a href="{{ route('dashboard') }}" 
                class="block px-3 py-2 rounded transition font-semibold border-l-4"
                style="{{ request()->is('dashboard') ? 'background-color: #CDEDEA; color: #374151; border-color: #5B9FFF;' : 'color: #374151; border-color: transparent;' }}">
@@ -57,10 +57,10 @@
             </a>
         </nav>
 
-        <form method="POST" action="{{ route('logout') }}" class="p-4">
+        <form method="POST" action="{{ route('logout') }}" class="p-4 border-t border-gray-200">
             @csrf
-            <button class="w-full py-2 rounded" style="background-color: #5B9FFF; color: #FFFFFF;">
-                Logout
+            <button class="w-full py-2 rounded font-semibold transition" style="background-color: #EF4444; color: #FFFFFF;">
+                🚪 LOG OUT
             </button>
         </form>
     </div>

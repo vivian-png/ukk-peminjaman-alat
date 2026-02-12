@@ -31,18 +31,14 @@ class PetugasController extends Controller
     // Setujui Peminjaman + Set Deadline
     public function approveLoan(Request $request, Loan $loan)
     {
-        $validated = $request->validate([
-            'durasi_hari' => 'required|integer|min:1|max:90'
-        ]);
 
-        // Set deadline berdasarkan durasi (cast ke int)
-        $durasi_hari = (int) $validated['durasi_hari'];
-        $tanggal_pinjam = \Carbon\Carbon::parse($loan->tanggal_pinjam);
-        $tanggal_kembali_target = $tanggal_pinjam->copy()->addDays($durasi_hari);
+        // Pastikan siswa sudah menentukan target pengembalian saat pengajuan
+        if (!$loan->tanggal_kembali_target) {
+            return back()->with('error', 'Tidak ada tanggal kembali target. Siswa harus menentukan durasi pengembalian saat mengajukan.');
+        }
 
         $loan->update([
-            'status' => 'approved',
-            'tanggal_kembali_target' => $tanggal_kembali_target
+            'status' => 'approved'
         ]);
 
         // Update stok alat
@@ -52,13 +48,13 @@ class PetugasController extends Controller
         ActivityHelper::log(
             auth()->user(),
             'Menyetujui peminjaman alat',
-            "Setujui peminjaman {$loan->tool->nama_alat} ({$durasi_hari} hari) sampai " . $tanggal_kembali_target->format('d M Y'),
+            "Setujui peminjaman {$loan->tool->nama_alat} sampai " . \Carbon\Carbon::parse($loan->tanggal_kembali_target)->format('d M Y'),
             'update',
             'Loan',
             $loan->id
         );
 
-        return redirect()->route('petugas.approve-loans')->with('success', 'Peminjaman disetujui sampai ' . $tanggal_kembali_target->format('d M Y'));
+        return redirect()->route('petugas.approve-loans')->with('success', 'Peminjaman disetujui sampai ' . \Carbon\Carbon::parse($loan->tanggal_kembali_target)->format('d M Y'));
     }
 
     // Tolak Peminjaman
@@ -301,6 +297,36 @@ class PetugasController extends Controller
         $tools = Tool::orderBy('nama_alat')->get();
 
         return view('petugas.laporan-peminjaman', compact('loans', 'users', 'tools'));
+    }
+
+    /**
+     * Update tool stock (only accessible by petugas)
+     */
+    public function updateTool(Request $request, \App\Models\Tool $tool)
+    {
+        // authorize
+        if (auth()->user()->role !== 'petugas') {
+            abort(403, 'Hanya petugas yang dapat melakukan aksi ini');
+        }
+
+        $validated = $request->validate([
+            'stok' => 'required|integer|min:0'
+        ]);
+
+        $old = $tool->stok;
+        $tool->stok = $validated['stok'];
+        $tool->save();
+
+        ActivityHelper::log(
+            auth()->user(),
+            'Update stok alat',
+            "Ubah stok {$tool->nama_alat}: {$old} → {$tool->stok}",
+            'update',
+            'Tool',
+            $tool->id
+        );
+
+        return redirect()->route('petugas.tools')->with('success', 'Stok alat diperbarui');
     }
 }
 

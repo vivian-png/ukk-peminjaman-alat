@@ -64,4 +64,23 @@ class UserController extends Controller
         $user->delete();
         return redirect()->route('users.index')->with('success', 'User berhasil dihapus');
     }
+
+    // Show form for admin to reset a user's password
+    public function showResetPassword(User $user)
+    {
+        return view('users.reset-password', compact('user'));
+    }
+
+    // Handle admin resetting a user's password
+    public function resetPassword(Request $request, User $user)
+    {
+        $validated = $request->validate([
+            'password' => 'required|string|min:8|confirmed',
+        ]);
+
+        $user->password = Hash::make($validated['password']);
+        $user->save();
+
+        return redirect()->route('users.index')->with('success', 'Password user berhasil direset');
+    }
 }

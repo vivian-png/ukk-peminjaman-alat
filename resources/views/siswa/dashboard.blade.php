@@ -99,7 +99,7 @@
 
                         <div class="flex gap-3">
                             <button type="button" id="confirmPayNowBtn" class="flex-1 text-gray-800 font-semibold py-2 rounded-lg shadow" style="background: linear-gradient(90deg,#CDEDEA 0%,#A7EFD9 100%);">Ya, Ajukan</button>
-                            <button type="button" id="cancelPayNowBtn" class="flex-1 bg-gray-100 hover:bg-gray-200 text-gray-800 font-semibold py-2 rounded-lg">Batal</button>
+                            <button type="button" id="cancelPayNowBtn" class="flex-1 py-2 rounded-lg font-semibold" style="background-color: #9CA3AF; color: white;">Batal</button>
                         </div>
                     </div>
                 </div>

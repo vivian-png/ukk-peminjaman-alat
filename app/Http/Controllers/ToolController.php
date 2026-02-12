@@ -31,7 +31,13 @@ class ToolController extends Controller
             'stok' => 'required|integer'
         ]);
 
-        $tool = Tool::create($request->all());
+        // Prepare data and set tanggal automatically to today if not provided
+        $data = $request->only([
+            'kode_alat', 'nama_alat', 'merk', 'lokasi', 'kondisi', 'jurusan', 'category_id', 'stok', 'harga'
+        ]);
+        $data['tanggal'] = now();
+
+        $tool = Tool::create($data);
         
         // Catat aktivitas
         ActivityHelper::log('CREATE_ALAT', "Tambah alat: {$tool->nama_alat}");

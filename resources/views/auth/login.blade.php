@@ -107,7 +107,13 @@
                                     <path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd"></path>
                                 </svg>
                             </span>
-                            <input id="password" type="password" name="password" required autocomplete="current-password" placeholder="Password" class="w-full pl-14 pr-4 py-3 rounded-full bg-teal-500 text-white placeholder-white placeholder-opacity-80 focus:outline-none focus:ring-2 focus:ring-teal-600 focus:ring-offset-0 text-base" />
+                            <input id="password" type="password" name="password" required autocomplete="current-password" placeholder="Password" class="w-full pl-14 pr-12 py-3 rounded-full bg-teal-500 text-white placeholder-white placeholder-opacity-80 focus:outline-none focus:ring-2 focus:ring-teal-600 focus:ring-offset-0 text-base" />
+                            <button type="button" onclick="togglePassword('password')" class="absolute right-4 top-1/2 transform -translate-y-1/2 text-white hover:text-gray-200 focus:outline-none">
+                                <svg id="password-eye" class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M10 12a2 2 0 100-4 2 2 0 000 4z"></path>
+                                    <path fill-rule="evenodd" d="M.458 10C1.732 5.943 5.522 3 10 3s8.268 2.943 9.542 7c-1.274 4.057-5.064 7-9.542 7S1.732 14.057.458 10zM14 10a4 4 0 11-8 0 4 4 0 018 0z" clip-rule="evenodd"></path>
+                                </svg>
+                            </button>
                         </div>
                         <x-input-error :messages="$errors->get('password')" class="mt-2 text-red-600 text-sm" />
                     </div>
@@ -126,17 +132,9 @@
                     </button>
                 </form>
 
-                <!-- Register Link -->
-                <div class="text-center mt-6">
-                    <p class="text-sm text-gray-700">
-                        New User? 
-                        <a href="{{ route('register') }}" class="text-teal-600 hover:text-teal-700 font-bold">Create a account</a>
-                    </p>
-                </div>
-
                 @if (Route::has('password.request'))
-                    <div class="text-center mt-3">
-                        <a class="text-sm text-gray-600 hover:text-gray-900 transition" href="{{ route('password.request') }}">
+                    <div class="text-center mt-6">
+                        <a class="text-sm text-teal-600 hover:text-teal-700 font-semibold transition" href="{{ route('password.request') }}">
                             {{ __('Forgot your password?') }}
                         </a>
                     </div>
@@ -144,4 +142,19 @@
             </div>
         </div>
     </div>
+
+    <script>
+        function togglePassword(fieldId) {
+            const input = document.getElementById(fieldId);
+            const eyeIcon = document.getElementById(fieldId + '-eye');
+            
+            if (input.type === 'password') {
+                input.type = 'text';
+                eyeIcon.innerHTML = '<path d="M13.586 3.586a2 2 0 112.828 2.828l-.793.793-2.828-2.828.793-.793zM11.379 5.793L3 14.172V17H5.828l8.38-8.379-2.83-2.828z"></path>';
+            } else {
+                input.type = 'password';
+                eyeIcon.innerHTML = '<path d="M10 12a2 2 0 100-4 2 2 0 000 4z"></path><path fill-rule="evenodd" d="M.458 10C1.732 5.943 5.522 3 10 3s8.268 2.943 9.542 7c-1.274 4.057-5.064 7-9.542 7S1.732 14.057.458 10zM14 10a4 4 0 11-8 0 4 4 0 018 0z" clip-rule="evenodd"></path>';
+            }
+        }
+    </script>
 </x-guest-layout>

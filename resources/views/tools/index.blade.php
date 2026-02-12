@@ -21,7 +21,7 @@
             <th class="px-4 py-2" style="color: #374151;">Kategori</th>
             <th class="px-4 py-2" style="color: #374151;">Jurusan</th>
             <th class="px-4 py-2" style="color: #374151;">Stok</th>
-            <th class="px-4 py-2" style="color: #374151;">Aksi</th>
+            <th class="px-4 py-2" style="color: #374151; min-width: 140px;">Aksi</th>
         </tr>
     </thead>
     <tbody>
@@ -39,13 +39,15 @@
                     {{ $tool->stok }}
                 </span>
             </td>
-            <td class="px-4 py-2 space-x-2">
-                <a href="{{ route('tools.edit', $tool->id) }}" class="px-2 py-1 rounded font-semibold" style="background-color: #CDEDEA; color: #374151;">
-                    Edit
-                </a>
-                <button onclick="openDeleteModal({{ $tool->id }}, '{{ $tool->nama_alat }}')" class="px-2 py-1 rounded font-semibold" style="background-color: #e74c3c; color: white;">
-                    Hapus
-                </button>
+            <td class="px-4 py-2">
+                <div class="flex flex-col items-center gap-2">
+                    <a href="{{ route('tools.edit', $tool->id) }}" class="w-28 text-center px-3 py-1 h-9 rounded font-semibold" style="background-color: #CDEDEA; color: #374151;">
+                        Edit
+                    </a>
+                    <button onclick="openDeleteModal({{ $tool->id }}, '{{ $tool->nama_alat }}')" class="w-28 text-center px-3 py-1 h-9 rounded font-semibold" style="background-color: #e74c3c; color: white;">
+                        Hapus
+                    </button>
+                </div>
             </td>
         </tr>
         @empty

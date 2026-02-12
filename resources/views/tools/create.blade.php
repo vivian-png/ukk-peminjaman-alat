@@ -4,7 +4,7 @@
 
 <div class="mb-4 flex items-center justify-between">
     <h1 class="text-3xl font-bold" style="color: #374151;">Tambah Alat</h1>
-    <a href="{{ route('tools.index') }}" class="px-4 py-2 rounded font-semibold" style="background-color: #CDEDEA; color: #374151;">
+    <a href="{{ route('tools.index') }}" class="px-4 py-2 rounded font-semibold" style="background-color: #9CA3AF; color: white;">
         ← Kembali
     </a>
 </div>
@@ -93,11 +93,7 @@
                    class="w-full px-4 py-2 border border-gray-300 rounded focus:outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-200">
         </div>
 
-        <div>
-            <label class="block text-sm font-semibold mb-2" style="color: #374151;">Tanggal</label>
-            <input type="date" name="tanggal" value="{{ old('tanggal') }}"
-                   class="w-full px-4 py-2 border border-gray-300 rounded focus:outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-200">
-        </div>
+        <!-- Tanggal sekarang diisi otomatis oleh sistem -->
 
         <div class="flex gap-3 pt-4">
             <button type="submit" class="flex-1 py-2 rounded font-semibold transition" style="background-color: #CDEDEA; color: #374151;">

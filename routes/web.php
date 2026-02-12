@@ -84,6 +84,9 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::resource('categories', CategoryController::class);
 
     // MANAJEMEN USER
+    // Routes for user management and admin manual password reset
+    Route::get('users/{user}/reset-password', [UserController::class, 'showResetPassword'])->name('users.showResetPassword');
+    Route::post('users/{user}/reset-password', [UserController::class, 'resetPassword'])->name('users.resetPassword');
     Route::resource('users', UserController::class);
 
     // LOG AKTIVITAS
@@ -163,6 +166,8 @@ Route::middleware(['auth', 'role:petugas'])->group(function () {
 
     // DAFTAR ALAT
     Route::get('/petugas/tools', [PetugasController::class, 'toolsIndex'])->name('petugas.tools');
+    // Petugas bisa update stok alat (hanya stok)
+    Route::put('/petugas/tools/{tool}', [PetugasController::class, 'updateTool'])->name('petugas.tools.update');
 
     // SETUJUI PEMINJAMAN
     Route::get('/petugas/approve-loans', [PetugasController::class, 'approveLoanIndex'])->name('petugas.approve-loans');

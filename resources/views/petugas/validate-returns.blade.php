@@ -122,7 +122,7 @@
                 <button type="submit" style="flex: 1; padding: 0.5rem; border-radius: 0.375rem; font-weight: 600; background: #CDEDEA; color: #374151; cursor: pointer;">
                     Validasi
                 </button>
-                <button type="button" onclick="closeValidateModal()" class="flex-1 bg-gray-100 hover:bg-gray-200 text-gray-800 font-semibold py-2 rounded-lg">
+                <button type="button" onclick="closeValidateModal()" class="flex-1 py-2 rounded-lg font-semibold" style="background-color: #9CA3AF; color: white;">
                     Batal
                 </button>
             </div>

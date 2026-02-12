@@ -86,6 +86,22 @@
         </div>
 
         <div>
+            <label class="block text-sm font-semibold mb-2" style="color: #374151;">Durasi Peminjaman (hari)</label>
+            <input type="number"
+                   name="durasi_hari"
+                   min="1"
+                   max="90"
+                   value="{{ old('durasi_hari', 7) }}"
+                   required
+                   class="w-full px-4 py-2 border border-gray-300 rounded focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
+                   style="background-color: #FFF7E6; color: #374151;">
+            <small style="color: #6B7280; display: block; margin-top: 0.25rem;">Masukkan durasi maksimal 90 hari.</small>
+            @error('durasi_hari')
+                <p style="color: #C92A2A; font-size: 0.875rem; margin-top: 0.25rem;">{{ $message }}</p>
+            @enderror
+        </div>
+
+        <div>
             <label class="block text-sm font-semibold mb-2" style="color: #374151;">Catatan (Opsional)</label>
             <textarea name="catatan" 
                       rows="4"
@@ -102,7 +118,7 @@
             </button>
             <a href="{{ route('siswa.loans.index') }}" 
                class="flex-1 py-2 rounded font-semibold transition text-center"
-               style="background-color: #EEF4FF; color: #374151;">
+               style="background-color: #9CA3AF; color: white;">
                 ✕ Batal
             </a>
         </div>

@@ -4,7 +4,7 @@
 
 <div class="mb-4 flex items-center justify-between">
     <h1 class="text-3xl font-bold" style="color: #374151;">{{ isset($category) ? 'Edit Kategori' : 'Tambah Kategori' }}</h1>
-    <a href="{{ route('categories.index') }}" class="px-4 py-2 rounded font-semibold" style="background-color: #CDEDEA; color: #374151;">
+    <a href="{{ route('categories.index') }}" class="px-4 py-2 rounded font-semibold" style="background-color: #9CA3AF; color: white;">
         ← Kembali
     </a>
 </div>
